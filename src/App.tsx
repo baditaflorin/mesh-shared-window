@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MeshShell } from "@baditaflorin/mesh-common";
+import { MeshShell, initialMeshRoomId } from "@baditaflorin/mesh-common";
 import { SharedWindow } from "./features/window/SharedWindow";
 import { SettingsExtras } from "./features/settings/SettingsExtras";
 import { appConfig } from "./shared/config";
@@ -16,7 +16,7 @@ const STORAGE = {
 type Facing = "user" | "environment";
 
 export function App() {
-  const [roomId, setRoomId] = useState(() => localStorage.getItem(STORAGE.room) ?? "default");
+  const [roomId, setRoomId] = useState(() => initialMeshRoomId(appConfig));
   const [myLabel, setMyLabel] = useState(() => localStorage.getItem(STORAGE.label) ?? "");
   const [fps, setFps] = useState(() =>
     Math.max(1, Number(localStorage.getItem(STORAGE.fps) ?? "4")),
